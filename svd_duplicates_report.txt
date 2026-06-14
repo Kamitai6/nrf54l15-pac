@@ -1,0 +1,61 @@
+﻿================================================================================
+SVD ENUM DUPLICATION AUDIT REPORT
+Generated on: 06/14/2026 20:46:36
+================================================================================
+
+LOCATION: ECB00_NS > ERRORSTATUS > ERRORSTATUS
+CONFLICT VALUE: 0x3
+--------------------------------------------------------------------------------
+  [DROP] Name: EncryptionTooSlow | Desc: Deprecated enumerator -  Encryption aborted due to higher priority peripheral requesting or using the AES module. (DEPRECATED)
+  [KEEP] Name: Aborted | Desc: Encryption aborted due to higher priority peripheral requesting or using the AES module.
+================================================================================
+
+LOCATION: UARTE00_NS > CONFIG > FRAMETIMEOUT
+CONFLICT VALUE: 0x0
+--------------------------------------------------------------------------------
+  [KEEP] Name: DISABLED | Desc: Packet timeout is disabled.
+  [DROP] Name: Disabled | Desc: Packet timeout is disabled.
+================================================================================
+
+LOCATION: UARTE00_NS > CONFIG > FRAMETIMEOUT
+CONFLICT VALUE: 0x1
+--------------------------------------------------------------------------------
+  [KEEP] Name: ENABLED | Desc: Packet timeout is enabled.
+  [DROP] Name: Enabled | Desc: Packet timeout is enabled.
+================================================================================
+
+LOCATION: RADIO_NS > TXPOWER > TXPOWER
+CONFLICT VALUE: 0x002
+--------------------------------------------------------------------------------
+  [KEEP] Name: Neg20dBm | Desc: -20 dBm
+  [DROP] Name: Neg22dBm | Desc: -22 dBm
+================================================================================
+
+LOCATION: RADIO_NS > TXPOWER > TXPOWER
+CONFLICT VALUE: 0x03F
+--------------------------------------------------------------------------------
+  [KEEP] Name: MaxdBm | Desc: +8 dBm
+  [DROP] Name: Pos8dBm | Desc: +8 dBm
+================================================================================
+
+LOCATION: RADIO_NS > DOWNSAMPLE > RATE
+CONFLICT VALUE: 0x1
+--------------------------------------------------------------------------------
+  [DROP] Name: BLE2m | Desc: Deprecated enumerator -  Radio mode BLE2M is used (DEPRECATED)
+  [KEEP] Name: BLE2M | Desc: Radio mode BLE2M is used
+================================================================================
+
+LOCATION: SAADC_NS > NOISESHAPE > NOISESHAPE
+CONFLICT VALUE: 0x2
+--------------------------------------------------------------------------------
+  [KEEP] Name: NS2 | Desc: Noiseshaping and decimating. Smaller passband. Decimation ratio 32, 31.25 kS/s, with resulting bandwidth around 7 kHz. Takes precedence over the OVERSAMPLING register.
+  [DROP] Name: Accuracy | Desc: Deprecated enumerator -  Use enumerator NS2 for future compatibility. (DEPRECATED)
+================================================================================
+
+LOCATION: SAADC_NS > NOISESHAPE > NOISESHAPE
+CONFLICT VALUE: 0x1
+--------------------------------------------------------------------------------
+  [KEEP] Name: NS1 | Desc: Noiseshaping and decimating. Larger passband. Decimation ratio 8, 125 kS/s, with resulting bandwidth around 45 kHz. Takes precedence over the OVERSAMPLING register.
+  [DROP] Name: Audio | Desc: Deprecated enumerator -  Use enumerator NS1 for future compatibility. (DEPRECATED)
+================================================================================
+

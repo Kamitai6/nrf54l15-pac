@@ -1,0 +1,19 @@
+[package]
+name = "nrf54l15-pac"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+# svd2rustが生成したコードが内部で要求する必須クレート群
+cortex-m = "0.7.7"
+vcell = "0.1.3"
+critical-section = "1.1.3"
+
+# 割り込み機能（device.x や #[interrupt] など）を有効にするためのオプション設定
+[features]
+default = ["rt"]
+rt = ["cortex-m/critical-section-single-core"]
+
+[lib]
+# 参照先をルートから、formが生成した src/lib.rs へ正しく修正
+path = "src/lib.rs"
