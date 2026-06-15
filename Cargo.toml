@@ -5,14 +5,24 @@ edition = "2021"
 
 [dependencies]
 vcell = "0.1.3"
-critical-section = "1.1.3"
+cortex-m = "0.7.7"
 
-cortex-m = { version = "0.7.7", features = ["critical-section-single-core"] }
+critical-section = { version = "1.1.3", optional = true}
 cortex-m-rt = { version = "0.7.5", optional = true }
 
 [features]
-default = ["rt"]
-rt = ["cortex-m-rt", "cortex-m-rt/device"]
+# デフォルトではCortex-M向けのランタイムと、排他制御のtake()関数を両方ONにする
+default = ["rt", "critical-section"]
+# ① ARM Cortex-M環境向けのランタイムと、その排他制御バックエンドの実装をバインド
+rt = [
+    "dep:cortex-m-rt",
+    "cortex-m-rt/device",
+    "cortex-m/critical-section-single-core",
+]
+# ② クレート自体の明示的な有効化スイッチ。
+#    このフラグがONになった時だけじめて critical-section クレートがコンパイル対象になり、
+#    同時にPAC内部の #[cfg(feature = "critical-section")] pub fn take() が世界に出現します
+critical-section = ["dep:critical-section"]
 
 [lib]
 # 参照先をルートから、formが生成した src/lib.rs へ正しく修正
